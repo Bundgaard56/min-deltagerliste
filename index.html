@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#174b3a">
+<title>Min deltagerliste</title>
+<style>
+:root{--green:#174b3a;--green2:#237653;--bg:#f3f6f4;--ink:#17231d;--muted:#66736b;--line:#dce5df;--white:#fff;--red:#a83232}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 26px;padding-top:calc(22px + env(safe-area-inset-top))}
+header h1{font-size:25px;margin:0 0 5px} header p{margin:0;color:#d9e8df;font-size:14px}
+main{max-width:680px;margin:auto;padding:16px 14px 40px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #183d2810}
+h2{font-size:18px;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:650;color:#405047;margin:10px 0 5px}
+input{width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;cursor:pointer}
+.primary{background:var(--green2);color:white;width:100%;margin-top:13px}
+.secondary{background:#e8f0eb;color:var(--green)}
+.danger{background:#fbeeee;color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#f1f6f2;border-radius:12px;padding:12px 8px;text-align:center}
+.stat strong{display:block;font-size:23px;color:var(--green)}
+.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#e6ece8;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;background:#27905e;width:0}
+.person{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.person:first-child{border-top:0}
+.person-info{flex:1;min-width:0}.person-info strong{display:block;overflow-wrap:anywhere}
+.person-info small{color:var(--muted)}
+.paid{font-size:12px;border-radius:20px;padding:5px 8px;background:#e7f5ec;color:#17633d;white-space:nowrap}
+.unpaid{font-size:12px;border-radius:20px;padding:5px 8px;background:#fff2df;color:#8a5412;white-space:nowrap}
+.person-actions{display:flex;gap:5px}
+.person-actions button{padding:7px 9px;font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:18px 4px}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+.hidden{display:none!important}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.person{gap:7px}.person-actions button{padding:7px}}
+</style>
+</head>
+<body>
+<header><h1>Min deltagerliste</h1><p>En enkel oversigt over tilmeldinger til dit arrangement</p></header>
+<main>
+<section class="card">
+<h2>Arrangement</h2>
+<label for="eventName">Navn på arrangement</label><input id="eventName" placeholder="Fx Bustur til Hjerl Hede">
+<div class="grid">
+<div><label for="eventDate">Dato</label><input id="eventDate" type="date"></div>
+<div><label for="capacity">Maks. deltagere</label><input id="capacity" type="number" min="0" placeholder="Fx 30"></div>
+</div>
+<label for="price">Pris pr. deltager (kr.)</label><input id="price" type="number" min="0" step="0.01" placeholder="Fx 200">
+<button class="secondary" id="saveEvent">Gem arrangementsoplysninger</button>
+</section>
+
+<section class="card">
+<h2>Overblik</h2>
+<div class="stats">
+<div class="stat"><strong id="count">0</strong><span>Tilmeldte</span></div>
+<div class="stat"><strong id="paidCount">0</strong><span>Betalt</span></div>
+<div class="stat"><strong id="unpaidCount">0</strong><span>Mangler betaling</span></div>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<p class="note" id="capacityText">Ingen deltagergrænse angivet.</p>
+</section>
+
+<section class="card">
+<h2 id="formTitle">Registrer deltager</h2>
+<label for="personName">Navn *</label><input id="personName" autocomplete="name" placeholder="Deltagerens navn">
+<label for="phone">Telefonnummer (valgfrit)</label><input id="phone" type="tel" autocomplete="tel" placeholder="Telefonnummer">
+<label style="display:flex;align-items:center;gap:9px;font-size:15px;margin-top:14px"><input id="isPaid" type="checkbox" style="width:19px;height:19px;margin:0"> Betalt</label>
+<button class="primary" id="addPerson">Tilføj deltager</button>
+<button class="secondary hidden" id="cancelEdit" style="width:100%;margin-top:8px">Annuller redigering</button>
+</section>
+
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<h2 style="margin:0">Deltagerliste</h2><span class="note" id="listCount">0 personer</span>
+</div>
+<div id="people" class="empty">Der er endnu ikke registreret deltagere.</div>
+<div class="actions" style="margin-top:14px">
+<button class="primary" id="export" style="width:auto;flex:1">Eksporter til Excel</button>
+<button class="secondary" id="print">Udskriv</button>
+</div>
+<p class="note">Excel-filen gemmes som CSV og kan åbnes direkte i Excel. Oplysningerne gemmes lokalt i denne browser på din enhed.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='minDeltagerliste_v1';
+let data={event:{name:'',date:'',capacity:'',price:''},people:[]},editing=null;
+try{const saved=localStorage.getItem(KEY);if(saved)data=JSON.parse(saved);if(!data.event)data.event={name:'',date:'',capacity:'',price:''};if(!data.people)data.people=[];}catch(e){}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function loadEvent(){ $('eventName').value=data.event.name||'';$('eventDate').value=data.event.date||'';$('capacity').value=data.event.capacity||'';$('price').value=data.event.price||''}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const n=data.people.length, paid=data.people.filter(p=>p.paid).length, cap=Number(data.event.capacity)||0;
+ $('count').textContent=n;$('paidCount').textContent=paid;$('unpaidCount').textContent=n-paid;
+ $('bar').style.width=cap?Math.min(100,n/cap*100)+'%':'0%';
+ $('capacityText').textContent=cap?`${n} af ${cap} pladser er optaget${n>cap?' – deltagergrænsen er overskredet.':''}.`:'Ingen deltagergrænse angivet.';
+ $('listCount').textContent=n+' personer';
+ const wrap=$('people');
+ if(!n){wrap.className='empty';wrap.textContent='Der er endnu ikke registreret deltagere.';return}
+ wrap.className='';
+ wrap.innerHTML=data.people.map((p,i)=>`<div class="person"><div class="person-info"><strong>${i+1}. ${esc(p.name)}</strong><small>${p.phone?esc(p.phone):'Intet telefonnummer'}</small></div><span class="${p.paid?'paid':'unpaid'}">${p.paid?'Betalt':'Ikke betalt'}</span><div class="person-actions"><button class="secondary" data-edit="${p.id}">Ret</button><button class="danger" data-delete="${p.id}" aria-label="Slet">Slet</button></div></div>`).join('');
+}
+$('saveEvent').onclick=()=>{data.event={name:$('eventName').value.trim(),date:$('eventDate').value,capacity:$('capacity').value,price:$('price').value};persist();$('saveEvent').textContent='Gemt ✓';setTimeout(()=>$('saveEvent').textContent='Gem arrangementsoplysninger',1300)};
+function resetForm(){editing=null;$('personName').value='';$('phone').value='';$('isPaid').checked=false;$('formTitle').textContent='Registrer deltager';$('addPerson').textContent='Tilføj deltager';$('cancelEdit').classList.add('hidden')}
+$('addPerson').onclick=()=>{
+ const name=$('personName').value.trim();if(!name){alert('Skriv venligst deltagerens navn.');$('personName').focus();return}
+ const p={name,phone:$('phone').value.trim(),paid:$('isPaid').checked};
+ if(editing){const i=data.people.findIndex(x=>x.id===editing);if(i>=0)data.people[i]={...data.people[i],...p}}
+ else data.people.push({id:String(Date.now())+Math.random().toString(16).slice(2),...p});
+ resetForm();persist();
+};
+$('cancelEdit').onclick=resetForm;
+$('people').onclick=e=>{
+ const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+ if(edit){const p=data.people.find(x=>x.id===edit.dataset.edit);if(!p)return;editing=p.id;$('personName').value=p.name;$('phone').value=p.phone||'';$('isPaid').checked=!!p.paid;$('formTitle').textContent='Ret deltager';$('addPerson').textContent='Gem ændringer';$('cancelEdit').classList.remove('hidden');$('personName').focus()}
+ if(del){const p=data.people.find(x=>x.id===del.dataset.delete);if(p&&confirm(`Vil du slette ${p.name} fra deltagerlisten?`)){data.people=data.people.filter(x=>x.id!==p.id);persist();if(editing===p.id)resetForm()}}
+};
+function csv(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+$('export').onclick=()=>{
+ const rows=[['Nr.','Navn','Telefonnummer','Betalt'],...data.people.map((p,i)=>[i+1,p.name,p.phone,p.paid?'Ja':'Nej'])];
+ const meta=[['Arrangement',data.event.name],['Dato',data.event.date],['Pris pr. deltager (kr.)',data.event.price],['Maks. deltagere',data.event.capacity],[],...rows];
+ const content='\ufeff'+meta.map(r=>r.map(csv).join(';')).join('\r\n');
+ const blob=new Blob([content],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ const base=(data.event.name||'deltagerliste').replace(/[^\p{L}\p{N}-]+/gu,'_');
+ a.href=url;a.download=base+'_deltagerliste.csv';a.click();URL.revokeObjectURL(url);
+};
+$('print').onclick=()=>window.print();
+loadEvent();render();
+</script>
+</body></html>
