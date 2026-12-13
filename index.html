@@ -39,6 +39,16 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 .note{font-size:12px;color:var(--muted);line-height:1.45}
 .hidden{display:none!important}
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.person{gap:7px}.person-actions button{padding:7px}}
+@media print{
+  body{background:#fff!important;color:#000!important;font:12pt Arial,sans-serif!important}
+  header{background:#fff!important;color:#000!important;padding:0 0 14px!important;border-bottom:2px solid #333}
+  header p{color:#333!important}
+  main{max-width:none!important;padding:14px 0!important}
+  .card{box-shadow:none!important;border:0!important;border-radius:0!important;padding:8px 0!important;margin:0 0 12px!important;break-inside:avoid}
+  .no-print{display:none!important}
+  .print-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #ccc}
+  .print-row span:last-child{text-align:right}
+}
 </style>
 </head>
 <body>
@@ -130,7 +140,21 @@ $('export').onclick=()=>{
  const base=(data.event.name||'deltagerliste').replace(/[^\p{L}\p{N}-]+/gu,'_');
  a.href=url;a.download=base+'_deltagerliste.csv';a.click();URL.revokeObjectURL(url);
 };
-$('print').onclick=()=>window.print();
+function buildPrintView(){
+ const date=data.event.date ? new Date(data.event.date+'T00:00:00').toLocaleDateString('da-DK') : 'Ikke angivet';
+ const rows=data.people.map((p,i)=>`<div class="print-row"><span>${i+1}. <strong>${esc(p.name)}</strong><br>${esc(p.phone||'')}</span><span>${p.paid?'Betalt':'Ikke betalt'}</span></div>`).join('');
+ document.body.innerHTML=`<header><h1>Min deltagerliste</h1><p>${esc(data.event.name||'Arrangement')}</p></header><main><section><p><strong>Dato:</strong> ${esc(date)} &nbsp; <strong>Pris:</strong> ${esc(data.event.price||'—')} kr. &nbsp; <strong>Deltagere:</strong> ${data.people.length}</p><h2>Deltagerliste</h2>${rows||'<p>Der er endnu ikke registreret deltagere.</p>'}</section></main>`;
+}
+$('print').onclick=()=>{
+ const printUrl=new URL(window.location.href);
+ printUrl.searchParams.set('print','1');
+ const printWindow=window.open(printUrl.toString(),'_blank');
+ if(!printWindow) alert('Safari blokerede udskriftsvinduet. Åbn deltagerappen i Safari og prøv igen.');
+};
 loadEvent();render();
+if(new URLSearchParams(window.location.search).get('print')==='1'){
+ buildPrintView();
+ setTimeout(()=>window.print(),900);
+}
 </script>
 </body></html>
