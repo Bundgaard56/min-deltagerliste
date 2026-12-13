@@ -41,6 +41,8 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 .empty{color:var(--muted);text-align:center;padding:18px 4px}
 .note{font-size:12px;color:var(--muted);line-height:1.45}
 .hidden{display:none!important}
+.archive-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.archive-item:first-child{border-top:0}.archive-info{min-width:0;flex:1}.archive-info strong{display:block;overflow-wrap:anywhere}.archive-actions{display:flex;gap:6px;flex-wrap:wrap}.archive-actions button{padding:8px 10px;font-size:13px}
 @media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.person{gap:8px}.person-actions button{padding:8px 11px}}
 @media print{
@@ -81,6 +83,17 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 <p class="note" id="capacityText">Ingen deltagergrænse angivet.</p>
 </section>
 
+<section class="card no-print">
+<h2>Listehåndtering</h2>
+<p class="note">Opret en ny liste uden at miste den nuværende. Tidligere lister gemmes her, indtil du selv sletter dem.</p>
+<button class="primary" id="newList">Opret ny deltagerliste</button>
+</section>
+
+<section class="card no-print">
+<h2>Tidligere deltagerlister</h2>
+<div id="archiveList" class="empty">Der er endnu ikke gemt tidligere lister.</div>
+</section>
+
 <section class="card">
 <h2 id="formTitle">Registrer deltager</h2>
 <label for="personName">Navn *</label><input id="personName" autocomplete="name" placeholder="Deltagerens navn">
@@ -107,6 +120,31 @@ const $=id=>document.getElementById(id);
 const KEY='minDeltagerliste_v1';
 let data={event:{name:'',date:'',capacity:'',price:''},people:[]},editing=null;
 try{const saved=localStorage.getItem(KEY);if(saved)data=JSON.parse(saved);if(!data.event)data.event={name:'',date:'',capacity:'',price:''};if(!data.people)data.people=[];data.people.forEach(p=>{if(!p.id)p.id=String(Date.now())+Math.random().toString(16).slice(2)});}catch(e){}
+const ARCHIVE_KEY='minDeltagerliste_arkiv_v1';
+function getArchive(){try{return JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]')}catch(e){return []}}
+function saveArchive(items){localStorage.setItem(ARCHIVE_KEY,JSON.stringify(items));renderArchive()}
+function snapshotCurrent(){return JSON.parse(JSON.stringify(data))}
+function listTitle(d){return (d.event&&d.event.name)||'Arrangement uden navn'}
+function archiveCurrent(){
+ if(!data.people.length && !data.event.name && !data.event.date && !data.event.capacity && !data.event.price)return false;
+ const items=getArchive();
+ items.unshift({id:String(Date.now())+Math.random().toString(16).slice(2),title:listTitle(data),date:data.event.date||'',savedAt:new Date().toISOString(),data:snapshotCurrent()});
+ saveArchive(items);return true;
+}
+function renderArchive(){
+ const wrap=$('archiveList');if(!wrap)return;const items=getArchive();
+ if(!items.length){wrap.className='empty';wrap.textContent='Der er endnu ikke gemt tidligere lister.';return}
+ wrap.className='';wrap.innerHTML=items.map((item,i)=>`<div class="archive-item"><div class="archive-info"><strong>${esc(item.title||'Tidligere liste')}</strong><small>${item.date?esc(item.date)+' · ':''}${item.data.people.length} deltagere</small></div><div class="archive-actions"><button class="secondary" data-open-archive="${item.id}">Åbn kopi</button><button class="danger" data-delete-archive="${item.id}">Slet</button></div></div>`).join('');
+}
+$('newList').onclick=()=>{
+ if(!confirm('Oprette en ny deltagerliste? Den nuværende liste gemmes under Tidligere deltagerlister, før felterne nulstilles.'))return;
+ archiveCurrent();data={event:{name:'',date:'',capacity:'',price:''},people:[]};editing=null;resetForm();loadEvent();persist();window.scrollTo(0,0);
+};
+$('archiveList').onclick=e=>{
+ const open=e.target.closest('[data-open-archive]'),del=e.target.closest('[data-delete-archive]');
+ if(open){const item=getArchive().find(x=>x.id===open.dataset.openArchive);if(!item)return;if(!confirm('Åbne en kopi af denne tidligere liste? Din nuværende liste gemmes først i arkivet.'))return;archiveCurrent();data=JSON.parse(JSON.stringify(item.data));editing=null;resetForm();loadEvent();persist();window.scrollTo(0,0);return}
+ if(del){const item=getArchive().find(x=>x.id===del.dataset.deleteArchive);if(item&&confirm(`Slette den gemte liste "${item.title}" permanent?`)){saveArchive(getArchive().filter(x=>x.id!==item.id))}}
+};
 function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function loadEvent(){ $('eventName').value=data.event.name||'';$('eventDate').value=data.event.date||'';$('capacity').value=data.event.capacity||'';$('price').value=data.event.price||''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -184,6 +222,6 @@ $('print').onclick=async()=>{
  setTimeout(()=>URL.revokeObjectURL(url),1500);
  alert('Deltagerlisten er gemt som en tekstfil. Åbn filen på iPhone for at dele eller udskrive den.');
 };
-loadEvent();render();
+loadEvent();render();renderArchive();
 </script>
 </body></html>
