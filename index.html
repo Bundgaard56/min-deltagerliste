@@ -21,7 +21,7 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 .secondary{background:#e8f0eb;color:var(--green)}
 .danger{background:#fbeeee;color:var(--red)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .stat{background:#f1f6f2;border-radius:12px;padding:12px 8px;text-align:center}
 .stat strong{display:block;font-size:23px;color:var(--green)}
 .stat span{font-size:12px;color:var(--muted)}
@@ -41,6 +41,7 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 .empty{color:var(--muted);text-align:center;padding:18px 4px}
 .note{font-size:12px;color:var(--muted);line-height:1.45}
 .hidden{display:none!important}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.person{gap:8px}.person-actions button{padding:8px 11px}}
 @media print{
   body{background:#fff!important;color:#000!important;font:12pt Arial,sans-serif!important}
@@ -74,6 +75,7 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 <div class="stat"><strong id="count">0</strong><span>Tilmeldte</span></div>
 <div class="stat"><strong id="paidCount">0</strong><span>Betalt</span></div>
 <div class="stat"><strong id="unpaidCount">0</strong><span>Mangler betaling</span></div>
+<div class="stat"><strong id="arrivedCount">0</strong><span>Mødt</span></div>
 </div>
 <div class="progress"><div id="bar"></div></div>
 <p class="note" id="capacityText">Ingen deltagergrænse angivet.</p>
@@ -109,8 +111,8 @@ function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function loadEvent(){ $('eventName').value=data.event.name||'';$('eventDate').value=data.event.date||'';$('capacity').value=data.event.capacity||'';$('price').value=data.event.price||''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
- const n=data.people.length, paid=data.people.filter(p=>p.paid).length, cap=Number(data.event.capacity)||0;
- $('count').textContent=n;$('paidCount').textContent=paid;$('unpaidCount').textContent=n-paid;
+ const n=data.people.length, paid=data.people.filter(p=>p.paid).length, arrived=data.people.filter(p=>p.arrived).length, cap=Number(data.event.capacity)||0;
+ $('count').textContent=n;$('paidCount').textContent=paid;$('unpaidCount').textContent=n-paid;$('arrivedCount').textContent=arrived;
  $('bar').style.width=cap?Math.min(100,n/cap*100)+'%':'0%';
  $('capacityText').textContent=cap?`${n} af ${cap} pladser er optaget${n>cap?' – deltagergrænsen er overskredet.':''}.`:'Ingen deltagergrænse angivet.';
  $('listCount').textContent=n+' personer';
