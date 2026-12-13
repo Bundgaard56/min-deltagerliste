@@ -27,21 +27,21 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 .stat span{font-size:12px;color:var(--muted)}
 .progress{height:9px;background:#e6ece8;border-radius:20px;overflow:hidden;margin-top:12px}
 .progress div{height:100%;background:#27905e;width:0}
-.person{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.person{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:12px 0;border-top:1px solid var(--line)}
 .person:first-child{border-top:0}
-.person-info{flex:1;min-width:0}.person-info strong{display:block;overflow-wrap:anywhere}
+.person-info{grid-column:1;grid-row:1;min-width:0}.person-info strong{display:block;overflow-wrap:anywhere}
 .person-info strong.attended-name{display:inline-block;background:#d9f2df;color:#17633d;border-radius:7px;padding:4px 7px}
-.arrival{background:#e8f0eb;color:var(--green);font-size:12px;padding:7px 9px;white-space:nowrap}
+.arrival{grid-column:1 / -1;width:100%;background:#e8f0eb;color:var(--green);font-size:15px;padding:12px 10px;white-space:normal;min-height:44px}
 .arrival.is-arrived{background:#d9f2df;color:#17633d}
 .person-info small{color:var(--muted)}
 .paid{font-size:12px;border-radius:20px;padding:5px 8px;background:#e7f5ec;color:#17633d;white-space:nowrap}
 .unpaid{font-size:12px;border-radius:20px;padding:5px 8px;background:#fff2df;color:#8a5412;white-space:nowrap}
-.person-actions{display:flex;gap:5px}
+.person-actions{grid-column:1 / -1;display:flex;justify-content:flex-end;gap:7px}
 .person-actions button{padding:7px 9px;font-size:13px}
 .empty{color:var(--muted);text-align:center;padding:18px 4px}
 .note{font-size:12px;color:var(--muted);line-height:1.45}
 .hidden{display:none!important}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.person{gap:7px}.person-actions button{padding:7px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.person{gap:8px}.person-actions button{padding:8px 11px}}
 @media print{
   body{background:#fff!important;color:#000!important;font:12pt Arial,sans-serif!important}
   header{background:#fff!important;color:#000!important;padding:0 0 14px!important;border-bottom:2px solid #333}
@@ -104,7 +104,7 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 const $=id=>document.getElementById(id);
 const KEY='minDeltagerliste_v1';
 let data={event:{name:'',date:'',capacity:'',price:''},people:[]},editing=null;
-try{const saved=localStorage.getItem(KEY);if(saved)data=JSON.parse(saved);if(!data.event)data.event={name:'',date:'',capacity:'',price:''};if(!data.people)data.people=[];}catch(e){}
+try{const saved=localStorage.getItem(KEY);if(saved)data=JSON.parse(saved);if(!data.event)data.event={name:'',date:'',capacity:'',price:''};if(!data.people)data.people=[];data.people.forEach(p=>{if(!p.id)p.id=String(Date.now())+Math.random().toString(16).slice(2)});}catch(e){}
 function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function loadEvent(){ $('eventName').value=data.event.name||'';$('eventDate').value=data.event.date||'';$('capacity').value=data.event.capacity||'';$('price').value=data.event.price||''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
