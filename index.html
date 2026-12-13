@@ -30,6 +30,9 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 .person{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .person:first-child{border-top:0}
 .person-info{flex:1;min-width:0}.person-info strong{display:block;overflow-wrap:anywhere}
+.person-info strong.attended-name{display:inline-block;background:#d9f2df;color:#17633d;border-radius:7px;padding:4px 7px}
+.arrival{background:#e8f0eb;color:var(--green);font-size:12px;padding:7px 9px;white-space:nowrap}
+.arrival.is-arrived{background:#d9f2df;color:#17633d}
 .person-info small{color:var(--muted)}
 .paid{font-size:12px;border-radius:20px;padding:5px 8px;background:#e7f5ec;color:#17633d;white-space:nowrap}
 .unpaid{font-size:12px;border-radius:20px;padding:5px 8px;background:#fff2df;color:#8a5412;white-space:nowrap}
@@ -94,7 +97,7 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 <button class="primary" id="export" style="width:auto;flex:1">Eksporter til Excel</button>
 <button class="secondary" id="print">Udskriv</button>
 </div>
-<p class="note">Excel-filen gemmes som CSV og kan åbnes direkte i Excel. Udskriv-knappen deler deltagerlisten som en tekstfil, som kan åbnes og udskrives fra iPhone. Oplysningerne gemmes lokalt i denne browser på din enhed.</p>
+<p class="note">Excel-filen gemmes som CSV og kan åbnes direkte i Excel. Tryk på “Markér mødt”, når en deltager ankommer. Navnet bliver grønt, og fremmødet gemmes automatisk. Udskriv-knappen deler deltagerlisten som en tekstfil, som kan åbnes og udskrives fra iPhone. Oplysningerne gemmes lokalt i denne browser på din enhed.</p>
 </section>
 </main>
 <script>
@@ -114,7 +117,7 @@ function render(){
  const wrap=$('people');
  if(!n){wrap.className='empty';wrap.textContent='Der er endnu ikke registreret deltagere.';return}
  wrap.className='';
- wrap.innerHTML=data.people.map((p,i)=>`<div class="person"><div class="person-info"><strong>${i+1}. ${esc(p.name)}</strong><small>${p.phone?esc(p.phone):'Intet telefonnummer'}</small></div><span class="${p.paid?'paid':'unpaid'}">${p.paid?'Betalt':'Ikke betalt'}</span><div class="person-actions"><button class="secondary" data-edit="${p.id}">Ret</button><button class="danger" data-delete="${p.id}" aria-label="Slet">Slet</button></div></div>`).join('');
+ wrap.innerHTML=data.people.map((p,i)=>`<div class="person"><div class="person-info"><strong class="${p.arrived?'attended-name':''}">${i+1}. ${esc(p.name)}</strong><small>${p.phone?esc(p.phone):'Intet telefonnummer'}</small></div><span class="${p.paid?'paid':'unpaid'}">${p.paid?'Betalt':'Ikke betalt'}</span><button class="arrival ${p.arrived?'is-arrived':''}" data-arrived="${p.id}">${p.arrived?'Mødt ✓':'Markér mødt'}</button><div class="person-actions"><button class="secondary" data-edit="${p.id}">Ret</button><button class="danger" data-delete="${p.id}" aria-label="Slet">Slet</button></div></div>`).join('');
 }
 $('saveEvent').onclick=()=>{data.event={name:$('eventName').value.trim(),date:$('eventDate').value,capacity:$('capacity').value,price:$('price').value};persist();$('saveEvent').textContent='Gemt ✓';setTimeout(()=>$('saveEvent').textContent='Gem arrangementsoplysninger',1300)};
 function resetForm(){editing=null;$('personName').value='';$('phone').value='';$('isPaid').checked=false;$('formTitle').textContent='Registrer deltager';$('addPerson').textContent='Tilføj deltager';$('cancelEdit').classList.add('hidden')}
@@ -127,13 +130,15 @@ $('addPerson').onclick=()=>{
 };
 $('cancelEdit').onclick=resetForm;
 $('people').onclick=e=>{
+ const arrival=e.target.closest('[data-arrived]');
+ if(arrival){const p=data.people.find(x=>x.id===arrival.dataset.arrived);if(p){p.arrived=!p.arrived;persist()}return}
  const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
  if(edit){const p=data.people.find(x=>x.id===edit.dataset.edit);if(!p)return;editing=p.id;$('personName').value=p.name;$('phone').value=p.phone||'';$('isPaid').checked=!!p.paid;$('formTitle').textContent='Ret deltager';$('addPerson').textContent='Gem ændringer';$('cancelEdit').classList.remove('hidden');$('personName').focus()}
  if(del){const p=data.people.find(x=>x.id===del.dataset.delete);if(p&&confirm(`Vil du slette ${p.name} fra deltagerlisten?`)){data.people=data.people.filter(x=>x.id!==p.id);persist();if(editing===p.id)resetForm()}}
 };
 function csv(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 $('export').onclick=()=>{
- const rows=[['Nr.','Navn','Telefonnummer','Betalt'],...data.people.map((p,i)=>[i+1,p.name,p.phone,p.paid?'Ja':'Nej'])];
+ const rows=[['Nr.','Navn','Telefonnummer','Betalt'],...data.people.map((p,i)=>[i+1,p.name,p.phone,p.paid?'Ja':'Nej',p.arrived?'Mødt':'Ikke mødt'])];
  const meta=[['Arrangement',data.event.name],['Dato',data.event.date],['Pris pr. deltager (kr.)',data.event.price],['Maks. deltagere',data.event.capacity],[],...rows];
  const content='\ufeff'+meta.map(r=>r.map(csv).join(';')).join('\r\n');
  const blob=new Blob([content],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -150,7 +155,7 @@ function makeShareText(){
   'Antal deltagere: '+data.people.length,
   '',
   'DELTAGERE',
-  ...data.people.map((p,i)=>`${i+1}. ${p.name}${p.phone?' – '+p.phone:''} – ${p.paid?'Betalt':'Ikke betalt'}`)
+  ...data.people.map((p,i)=>`${i+1}. ${p.name}${p.phone?' – '+p.phone:''} – ${p.paid?'Betalt':'Ikke betalt'} – ${p.arrived?'Mødt':'Ikke mødt'}`)
  ];
  return lines.join('\n');
 }
