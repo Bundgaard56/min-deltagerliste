@@ -94,7 +94,7 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 <button class="primary" id="export" style="width:auto;flex:1">Eksporter til Excel</button>
 <button class="secondary" id="print">Udskriv</button>
 </div>
-<p class="note">Excel-filen gemmes som CSV og kan åbnes direkte i Excel. Oplysningerne gemmes lokalt i denne browser på din enhed.</p>
+<p class="note">Excel-filen gemmes som CSV og kan åbnes direkte i Excel. Udskriv-knappen deler deltagerlisten som en tekstfil, som kan åbnes og udskrives fra iPhone. Oplysningerne gemmes lokalt i denne browser på din enhed.</p>
 </section>
 </main>
 <script>
@@ -140,21 +140,43 @@ $('export').onclick=()=>{
  const base=(data.event.name||'deltagerliste').replace(/[^\p{L}\p{N}-]+/gu,'_');
  a.href=url;a.download=base+'_deltagerliste.csv';a.click();URL.revokeObjectURL(url);
 };
-function buildPrintView(){
+function makeShareText(){
  const date=data.event.date ? new Date(data.event.date+'T00:00:00').toLocaleDateString('da-DK') : 'Ikke angivet';
- const rows=data.people.map((p,i)=>`<div class="print-row"><span>${i+1}. <strong>${esc(p.name)}</strong><br>${esc(p.phone||'')}</span><span>${p.paid?'Betalt':'Ikke betalt'}</span></div>`).join('');
- document.body.innerHTML=`<header><h1>Min deltagerliste</h1><p>${esc(data.event.name||'Arrangement')}</p></header><main><section><p><strong>Dato:</strong> ${esc(date)} &nbsp; <strong>Pris:</strong> ${esc(data.event.price||'—')} kr. &nbsp; <strong>Deltagere:</strong> ${data.people.length}</p><h2>Deltagerliste</h2>${rows||'<p>Der er endnu ikke registreret deltagere.</p>'}</section></main>`;
+ const lines=[
+  'MIN DELTAGERLISTE',
+  data.event.name||'Arrangement',
+  'Dato: '+date,
+  'Pris pr. deltager: '+(data.event.price||'—')+' kr.',
+  'Antal deltagere: '+data.people.length,
+  '',
+  'DELTAGERE',
+  ...data.people.map((p,i)=>`${i+1}. ${p.name}${p.phone?' – '+p.phone:''} – ${p.paid?'Betalt':'Ikke betalt'}`)
+ ];
+ return lines.join('\n');
 }
-$('print').onclick=()=>{
- const printUrl=new URL(window.location.href);
- printUrl.searchParams.set('print','1');
- const printWindow=window.open(printUrl.toString(),'_blank');
- if(!printWindow) alert('Safari blokerede udskriftsvinduet. Åbn deltagerappen i Safari og prøv igen.');
+$('print').onclick=async()=>{
+ const content=makeShareText();
+ const filename=((data.event.name||'deltagerliste').replace(/[^\p{L}\p{N}-]+/gu,'_')||'deltagerliste')+'_deltagerliste.txt';
+ try{
+  const file=new File([content],filename,{type:'text/plain'});
+  if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
+   await navigator.share({title:'Deltagerliste',files:[file]});
+   return;
+  }
+ }catch(err){ if(err && err.name==='AbortError') return; }
+ try{
+  if(navigator.clipboard && navigator.clipboard.writeText){
+   await navigator.clipboard.writeText(content);
+   alert('Deltagerlisten er kopieret. Du kan indsætte den i Noter eller Word og udskrive derfra.');
+   return;
+  }
+ }catch(e){}
+ const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+ alert('Deltagerlisten er gemt som en tekstfil. Åbn filen på iPhone for at dele eller udskrive den.');
 };
 loadEvent();render();
-if(new URLSearchParams(window.location.search).get('print')==='1'){
- buildPrintView();
- setTimeout(()=>window.print(),900);
-}
 </script>
 </body></html>
