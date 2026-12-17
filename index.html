@@ -7,124 +7,43 @@
 <title>Min deltagerliste</title>
 <style>
 :root{--green:#174b3a;--green2:#237653;--bg:#f3f6f4;--ink:#17231d;--muted:#66736b;--line:#dce5df;--white:#fff;--red:#a83232}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{background:var(--green);color:white;padding:22px 18px 26px;padding-top:calc(22px + env(safe-area-inset-top))}
-header h1{font-size:25px;margin:0 0 5px} header p{margin:0;color:#d9e8df;font-size:14px}
-main{max-width:680px;margin:auto;padding:16px 14px 40px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #183d2810}
-h2{font-size:18px;margin:0 0 14px}
-label{display:block;font-size:13px;font-weight:650;color:#405047;margin:10px 0 5px}
+header h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:#d9e8df;font-size:14px}
+main{max-width:680px;margin:auto;padding:16px 14px 40px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #183d2810}
+h2{font-size:18px;margin:0 0 14px}label{display:block;font-size:13px;font-weight:650;color:#405047;margin:10px 0 5px}
 input{width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:10px;font:inherit;background:white;color:var(--ink)}
-.registration-options{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:12px;margin-top:12px}
-.paid-option label{display:flex;align-items:center;gap:9px;font-size:15px;margin:0 0 12px}
-.paid-option input{width:19px;height:19px;margin:0}
-.addon-option label{margin:0 0 5px}
-.addon-option input{min-width:0}
-.person-info .person-addon{display:block;color:var(--green2);font-size:13px;margin-top:3px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;cursor:pointer}
-.primary{background:var(--green2);color:white;width:100%;margin-top:13px}
-.secondary{background:#e8f0eb;color:var(--green)}
-.danger{background:#fbeeee;color:var(--red)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.stat{background:#f1f6f2;border-radius:12px;padding:12px 8px;text-align:center}
-.stat strong{display:block;font-size:23px;color:var(--green)}
-.stat span{font-size:12px;color:var(--muted)}
-.progress{height:9px;background:#e6ece8;border-radius:20px;overflow:hidden;margin-top:12px}
-.progress div{height:100%;background:#27905e;width:0}
-.person{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:12px 0;border-top:1px solid var(--line)}
-.person:first-child{border-top:0}
-.person-info{grid-column:1;grid-row:1;min-width:0}.person-info strong{display:block;overflow-wrap:anywhere}
-.person-info strong.attended-name{display:inline-block;background:#d9f2df;color:#17633d;border-radius:7px;padding:4px 7px}
-.arrival{grid-column:1 / -1;width:100%;background:#e8f0eb;color:var(--green);font-size:15px;padding:12px 10px;white-space:normal;min-height:44px}
-.arrival.is-arrived{background:#d9f2df;color:#17633d}
-.person-info small{color:var(--muted)}
-.paid{font-size:12px;border-radius:20px;padding:5px 8px;background:#e7f5ec;color:#17633d;white-space:nowrap}
-.unpaid{font-size:12px;border-radius:20px;padding:5px 8px;background:#fff2df;color:#8a5412;white-space:nowrap}
-.person-actions{grid-column:1 / -1;display:flex;justify-content:flex-end;gap:7px}
-.person-actions button{padding:7px 9px;font-size:13px}
-.empty{color:var(--muted);text-align:center;padding:18px 4px}
-.note{font-size:12px;color:var(--muted);line-height:1.45}
-.hidden{display:none!important}
-.archive-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.archive-item:first-child{border-top:0}.archive-info{min-width:0;flex:1}.archive-info strong{display:block;overflow-wrap:anywhere}.archive-actions{display:flex;gap:6px;flex-wrap:wrap}.archive-actions button{padding:8px 10px;font-size:13px}
-@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.registration-options{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:12px;margin-top:12px}.paid-option label{display:flex;align-items:center;gap:9px;font-size:15px;margin:0 0 12px}.paid-option input{width:19px;height:19px;margin:0}.addon-option label{margin:0 0 5px}.addon-option input{min-width:0}
+.person-info .person-addon{display:block;color:var(--green2);font-size:13px;margin-top:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;cursor:pointer}.primary{background:var(--green2);color:white;width:100%;margin-top:13px}.secondary{background:#e8f0eb;color:var(--green)}.danger{background:#fbeeee;color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.stat{background:#f1f6f2;border-radius:12px;padding:12px 8px;text-align:center;min-width:0}.stat strong{display:block;font-size:23px;color:var(--green)}.stat span{font-size:12px;color:var(--muted);display:block}
+.stat-tilvalg{background:#e7f3eb;border:1px solid #c7dfcf}.stat-tilvalg strong{color:#17633d}
+.progress{height:9px;background:#e6ece8;border-radius:20px;overflow:hidden;margin-top:12px}.progress div{height:100%;background:#27905e;width:0}
+.person{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:12px 0;border-top:1px solid var(--line)}.person:first-child{border-top:0}.person-info{grid-column:1;grid-row:1;min-width:0}.person-info strong{display:block;overflow-wrap:anywhere}.person-info strong.attended-name{display:inline-block;background:#d9f2df;color:#17633d;border-radius:7px;padding:4px 7px}.arrival{grid-column:1 / -1;width:100%;background:#e8f0eb;color:var(--green);font-size:15px;padding:12px 10px;white-space:normal;min-height:44px}.arrival.is-arrived{background:#d9f2df;color:#17633d}.person-info small{color:var(--muted)}.paid{font-size:12px;border-radius:20px;padding:5px 8px;background:#e7f5ec;color:#17633d;white-space:nowrap}.unpaid{font-size:12px;border-radius:20px;padding:5px 8px;background:#fff2df;color:#8a5412;white-space:nowrap}.person-actions{grid-column:1 / -1;display:flex;justify-content:flex-end;gap:7px}.person-actions button{padding:7px 9px;font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:18px 4px}.note{font-size:12px;color:var(--muted);line-height:1.45}.hidden{display:none!important}.archive-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.archive-item:first-child{border-top:0}.archive-info{min-width:0;flex:1}.archive-info strong{display:block;overflow-wrap:anywhere}.archive-actions{display:flex;gap:6px;flex-wrap:wrap}.archive-actions button{padding:8px 10px;font-size:13px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:last-child{grid-column:1 / -1}.stat{padding:14px 8px}.stat strong{font-size:25px}.stat span{font-size:13px}}
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.person{gap:8px}.person-actions button{padding:8px 11px}}
-@media print{
-  body{background:#fff!important;color:#000!important;font:12pt Arial,sans-serif!important}
-  header{background:#fff!important;color:#000!important;padding:0 0 14px!important;border-bottom:2px solid #333}
-  header p{color:#333!important}
-  main{max-width:none!important;padding:14px 0!important}
-  .card{box-shadow:none!important;border:0!important;border-radius:0!important;padding:8px 0!important;margin:0 0 12px!important;break-inside:avoid}
-  .no-print{display:none!important}
-  .print-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #ccc}
-  .print-row span:last-child{text-align:right}
-}
+@media print{body{background:#fff!important;color:#000!important;font:12pt Arial,sans-serif!important}header{background:#fff!important;color:#000!important;padding:0 0 14px!important;border-bottom:2px solid #333}header p{color:#333!important}main{max-width:none!important;padding:14px 0!important}.card{box-shadow:none!important;border:0!important;border-radius:0!important;padding:8px 0!important;margin:0 0 12px!important;break-inside:avoid}.no-print{display:none!important}.print-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #ccc}}
 </style>
 </head>
 <body>
 <header><h1>Min deltagerliste</h1><p>En enkel oversigt over tilmeldinger til dit arrangement</p></header>
 <main>
-<section class="card">
-<h2>Arrangement</h2>
-<label for="eventName">Navn på arrangement</label><input id="eventName" placeholder="Fx Bustur til Hjerl Hede">
-<div class="grid">
-<div><label for="eventDate">Dato</label><input id="eventDate" type="date"></div>
-<div><label for="capacity">Maks. deltagere</label><input id="capacity" type="number" min="0" placeholder="Fx 30"></div>
-</div>
-<label for="price">Pris pr. deltager (kr.)</label><input id="price" type="number" min="0" step="0.01" placeholder="Fx 200">
-<button class="secondary" id="saveEvent">Gem arrangementsoplysninger</button>
-</section>
-
-<section class="card">
-<h2>Overblik</h2>
-<div class="stats">
+<section class="card"><h2>Arrangement</h2><label for="eventName">Navn på arrangement</label><input id="eventName" placeholder="Fx Bustur til Hjerl Hede"><div class="grid"><div><label for="eventDate">Dato</label><input id="eventDate" type="date"></div><div><label for="capacity">Maks. deltagere</label><input id="capacity" type="number" min="0" placeholder="Fx 30"></div></div><label for="price">Pris pr. deltager (kr.)</label><input id="price" type="number" min="0" step="0.01" placeholder="Fx 200"><button class="secondary" id="saveEvent">Gem arrangementsoplysninger</button></section>
+<section class="card"><h2>Overblik</h2><div class="stats">
 <div class="stat"><strong id="count">0</strong><span>Tilmeldte</span></div>
 <div class="stat"><strong id="paidCount">0</strong><span>Betalt</span></div>
 <div class="stat"><strong id="unpaidCount">0</strong><span>Mangler betaling</span></div>
 <div class="stat"><strong id="arrivedCount">0</strong><span>Mødt</span></div>
-<div class="stat"><strong id="tilvalgCount">0</strong><span>Tilvalg</span></div>
-</div>
-<div class="progress"><div id="bar"></div></div>
-<p class="note" id="capacityText">Ingen deltagergrænse angivet.</p>
-</section>
-
-<section class="card no-print">
-<h2>Listehåndtering</h2>
-<p class="note">Opret en ny liste uden at miste den nuværende. Tidligere lister gemmes her, indtil du selv sletter dem.</p>
-<button class="primary" id="newList">Opret ny deltagerliste</button>
-</section>
-
-<section class="card no-print">
-<h2>Tidligere deltagerlister</h2>
-<div id="archiveList" class="empty">Der er endnu ikke gemt tidligere lister.</div>
-</section>
-
-<section class="card">
-<h2 id="formTitle">Registrer deltager</h2>
-<label for="personName">Navn *</label><input id="personName" autocomplete="name" placeholder="Deltagerens navn">
-<label for="phone">Telefonnummer (valgfrit)</label><input id="phone" type="tel" autocomplete="tel" placeholder="Telefonnummer">
-<div class="registration-options"><div class="paid-option"><label for="isPaid"><input id="isPaid" type="checkbox"> Betalt</label></div><div class="addon-option"><label for="tilvalg">Tilvalg</label><input id="tilvalg" type="text" placeholder="Skriv tilvalg"></div></div>
-<button class="primary" id="addPerson">Tilføj deltager</button>
-<button class="secondary hidden" id="cancelEdit" style="width:100%;margin-top:8px">Annuller redigering</button>
-</section>
-
-<section class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-<h2 style="margin:0">Deltagerliste</h2><span class="note" id="listCount">0 personer</span>
-</div>
-<div id="people" class="empty">Der er endnu ikke registreret deltagere.</div>
-<div class="actions" style="margin-top:14px">
-<button class="primary" id="export" style="width:auto;flex:1">Eksporter til Excel</button>
-<button class="secondary" id="print">Udskriv</button>
-</div>
-<p class="note">Excel-filen gemmes som CSV og kan åbnes direkte i Excel. Tryk på “Markér mødt”, når en deltager ankommer. Navnet bliver grønt, og fremmødet gemmes automatisk. Udskriv-knappen deler deltagerlisten som en tekstfil, som kan åbnes og udskrives fra iPhone. Oplysningerne gemmes lokalt i denne browser på din enhed.</p>
-</section>
+<div class="stat stat-tilvalg"><strong id="tilvalgCount">0</strong><span>Med tilvalg</span></div>
+</div><div class="progress"><div id="bar"></div></div><p class="note" id="capacityText">Ingen deltagergrænse angivet.</p></section>
+<section class="card no-print"><h2>Listehåndtering</h2><p class="note">Opret en ny liste uden at miste den nuværende. Tidligere lister gemmes her, indtil du selv sletter dem.</p><button class="primary" id="newList">Opret ny deltagerliste</button></section>
+<section class="card no-print"><h2>Tidligere deltagerlister</h2><div id="archiveList" class="empty">Der er endnu ikke gemt tidligere lister.</div></section>
+<section class="card"><h2 id="formTitle">Registrer deltager</h2><label for="personName">Navn *</label><input id="personName" autocomplete="name" placeholder="Deltagerens navn"><label for="phone">Telefonnummer (valgfrit)</label><input id="phone" type="tel" autocomplete="tel" placeholder="Telefonnummer"><div class="registration-options"><div class="paid-option"><label for="isPaid"><input id="isPaid" type="checkbox"> Betalt</label></div><div class="addon-option"><label for="tilvalg">Tilvalg</label><input id="tilvalg" type="text" placeholder="Skriv tilvalg"></div></div><button class="primary" id="addPerson">Tilføj deltager</button><button class="secondary hidden" id="cancelEdit" style="width:100%;margin-top:8px">Annuller redigering</button></section>
+<section class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Deltagerliste</h2><span class="note" id="listCount">0 personer</span></div><div id="people" class="empty">Der er endnu ikke registreret deltagere.</div><div class="actions" style="margin-top:14px"><button class="primary" id="export" style="width:auto;flex:1">Eksporter til Excel</button><button class="secondary" id="print">Udskriv</button></div><p class="note">Excel-filen gemmes som CSV og kan åbnes direkte i Excel. Tryk på “Markér mødt”, når en deltager ankommer. Navnet bliver grønt, og fremmødet gemmes automatisk. Udskriv-knappen deler deltagerlisten som en tekstfil, som kan åbnes og udskrives fra iPhone. Oplysningerne gemmes lokalt i denne browser på din enhed.</p></section>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const KEY='minDeltagerliste_v1';
+const $=id=>document.getElementById(id);const KEY='minDeltagerliste_v1';
 let data={event:{name:'',date:'',capacity:'',price:''},people:[]},editing=null;
 try{const saved=localStorage.getItem(KEY);if(saved)data=JSON.parse(saved);if(!data.event)data.event={name:'',date:'',capacity:'',price:''};if(!data.people)data.people=[];data.people.forEach(p=>{if(!p.id)p.id=String(Date.now())+Math.random().toString(16).slice(2)});}catch(e){}
 const ARCHIVE_KEY='minDeltagerliste_arkiv_v1';
@@ -132,103 +51,24 @@ function getArchive(){try{return JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'
 function saveArchive(items){localStorage.setItem(ARCHIVE_KEY,JSON.stringify(items));renderArchive()}
 function snapshotCurrent(){return JSON.parse(JSON.stringify(data))}
 function listTitle(d){return (d.event&&d.event.name)||'Arrangement uden navn'}
-function archiveCurrent(){
- if(!data.people.length && !data.event.name && !data.event.date && !data.event.capacity && !data.event.price)return false;
- const items=getArchive();
- items.unshift({id:String(Date.now())+Math.random().toString(16).slice(2),title:listTitle(data),date:data.event.date||'',savedAt:new Date().toISOString(),data:snapshotCurrent()});
- saveArchive(items);return true;
-}
-function renderArchive(){
- const wrap=$('archiveList');if(!wrap)return;const items=getArchive();
- if(!items.length){wrap.className='empty';wrap.textContent='Der er endnu ikke gemt tidligere lister.';return}
- wrap.className='';wrap.innerHTML=items.map((item,i)=>`<div class="archive-item"><div class="archive-info"><strong>${esc(item.title||'Tidligere liste')}</strong><small>${item.date?esc(item.date)+' · ':''}${item.data.people.length} deltagere</small></div><div class="archive-actions"><button class="secondary" data-open-archive="${item.id}">Åbn kopi</button><button class="danger" data-delete-archive="${item.id}">Slet</button></div></div>`).join('');
-}
-$('newList').onclick=()=>{
- if(!confirm('Oprette en ny deltagerliste? Den nuværende liste gemmes under Tidligere deltagerlister, før felterne nulstilles.'))return;
- archiveCurrent();data={event:{name:'',date:'',capacity:'',price:''},people:[]};editing=null;resetForm();loadEvent();persist();window.scrollTo(0,0);
-};
-$('archiveList').onclick=e=>{
- const open=e.target.closest('[data-open-archive]'),del=e.target.closest('[data-delete-archive]');
- if(open){const item=getArchive().find(x=>x.id===open.dataset.openArchive);if(!item)return;if(!confirm('Åbne en kopi af denne tidligere liste? Din nuværende liste gemmes først i arkivet.'))return;archiveCurrent();data=JSON.parse(JSON.stringify(item.data));editing=null;resetForm();loadEvent();persist();window.scrollTo(0,0);return}
- if(del){const item=getArchive().find(x=>x.id===del.dataset.deleteArchive);if(item&&confirm(`Slette den gemte liste "${item.title}" permanent?`)){saveArchive(getArchive().filter(x=>x.id!==item.id))}}
-};
+function archiveCurrent(){if(!data.people.length&&!data.event.name&&!data.event.date&&!data.event.capacity&&!data.event.price)return false;const items=getArchive();items.unshift({id:String(Date.now())+Math.random().toString(16).slice(2),title:listTitle(data),date:data.event.date||'',savedAt:new Date().toISOString(),data:snapshotCurrent()});saveArchive(items);return true}
+function renderArchive(){const wrap=$('archiveList');if(!wrap)return;const items=getArchive();if(!items.length){wrap.className='empty';wrap.textContent='Der er endnu ikke gemt tidligere lister.';return}wrap.className='';wrap.innerHTML=items.map(item=>`<div class="archive-item"><div class="archive-info"><strong>${esc(item.title||'Tidligere liste')}</strong><small>${item.date?esc(item.date)+' · ':''}${(item.data.people||[]).length} deltagere</small></div><div class="archive-actions"><button class="secondary" data-open-archive="${esc(item.id)}">Åbn kopi</button><button class="danger" data-delete-archive="${esc(item.id)}">Slet</button></div></div>`).join('')}
+$('newList').onclick=()=>{if(!confirm('Oprette en ny deltagerliste? Den nuværende liste gemmes under Tidligere deltagerlister, før felterne nulstilles.'))return;archiveCurrent();data={event:{name:'',date:'',capacity:'',price:''},people:[]};editing=null;resetForm();loadEvent();persist();window.scrollTo(0,0)};
+$('archiveList').onclick=e=>{const open=e.target.closest('[data-open-archive]'),del=e.target.closest('[data-delete-archive]');if(open){const item=getArchive().find(x=>x.id===open.dataset.openArchive);if(!item)return;if(!confirm('Åbne en kopi af denne tidligere liste? Din nuværende liste gemmes først i arkivet.'))return;archiveCurrent();data=JSON.parse(JSON.stringify(item.data));editing=null;resetForm();loadEvent();persist();window.scrollTo(0,0);return}if(del){const item=getArchive().find(x=>x.id===del.dataset.deleteArchive);if(item&&confirm(`Slette den gemte liste "${item.title}" permanent?`))saveArchive(getArchive().filter(x=>x.id!==item.id))}};
 function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function loadEvent(){ $('eventName').value=data.event.name||'';$('eventDate').value=data.event.date||'';$('capacity').value=data.event.capacity||'';$('price').value=data.event.price||''}
+function loadEvent(){$('eventName').value=data.event.name||'';$('eventDate').value=data.event.date||'';$('capacity').value=data.event.capacity||'';$('price').value=data.event.price||''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- const n=data.people.length, paid=data.people.filter(p=>p.paid).length, arrived=data.people.filter(p=>p.arrived).length, tilvalg=data.people.filter(p=>String(p.tilvalg||'').trim()).length, cap=Number(data.event.capacity)||0;
- $('count').textContent=n;$('paidCount').textContent=paid;$('unpaidCount').textContent=n-paid;$('arrivedCount').textContent=arrived;$('tilvalgCount').textContent=tilvalg;
- $('bar').style.width=cap?Math.min(100,n/cap*100)+'%':'0%';
- $('capacityText').textContent=cap?`${n} af ${cap} pladser er optaget${n>cap?' – deltagergrænsen er overskredet.':''}.`:'Ingen deltagergrænse angivet.';
- $('listCount').textContent=n+' personer';
- const wrap=$('people');
- if(!n){wrap.className='empty';wrap.textContent='Der er endnu ikke registreret deltagere.';return}
- wrap.className='';
- wrap.innerHTML=data.people.map((p,i)=>`<div class="person"><div class="person-info"><strong class="${p.arrived?'attended-name':''}">${i+1}. ${esc(p.name)}</strong><small>${p.phone?esc(p.phone):'Intet telefonnummer'}</small>${p.tilvalg?`<small class="person-addon">Tilvalg: ${esc(p.tilvalg)}</small>`:''}</div><span class="${p.paid?'paid':'unpaid'}">${p.paid?'Betalt':'Ikke betalt'}</span><button class="arrival ${p.arrived?'is-arrived':''}" data-arrived="${p.id}">${p.arrived?'Mødt ✓':'Markér mødt'}</button><div class="person-actions"><button class="secondary" data-edit="${p.id}">Ret</button><button class="danger" data-delete="${p.id}" aria-label="Slet">Slet</button></div></div>`).join('');
-}
+function render(){const n=data.people.length,paid=data.people.filter(p=>p.paid).length,arrived=data.people.filter(p=>p.arrived).length,tilvalg=data.people.filter(p=>String(p.tilvalg||'').trim()).length,cap=Number(data.event.capacity)||0;$('count').textContent=n;$('paidCount').textContent=paid;$('unpaidCount').textContent=n-paid;$('arrivedCount').textContent=arrived;$('tilvalgCount').textContent=tilvalg;$('bar').style.width=cap?Math.min(100,n/cap*100)+'%':'0%';$('capacityText').textContent=cap?`${n} af ${cap} pladser er optaget${n>cap?' – deltagergrænsen er overskredet.':''}.`:'Ingen deltagergrænse angivet.';$('listCount').textContent=n+' personer';const wrap=$('people');if(!n){wrap.className='empty';wrap.textContent='Der er endnu ikke registreret deltagere.';return}wrap.className='';wrap.innerHTML=data.people.map((p,i)=>`<div class="person"><div class="person-info"><strong class="${p.arrived?'attended-name':''}">${i+1}. ${esc(p.name)}</strong><small>${p.phone?esc(p.phone):'Intet telefonnummer'}</small>${p.tilvalg?`<small class="person-addon">Tilvalg: ${esc(p.tilvalg)}</small>`:''}</div><span class="${p.paid?'paid':'unpaid'}">${p.paid?'Betalt':'Ikke betalt'}</span><button class="arrival ${p.arrived?'is-arrived':''}" data-arrived="${esc(p.id)}">${p.arrived?'Mødt ✓':'Markér mødt'}</button><div class="person-actions"><button class="secondary" data-edit="${esc(p.id)}">Ret</button><button class="danger" data-delete="${esc(p.id)}" aria-label="Slet">Slet</button></div></div>`).join('')}
 $('saveEvent').onclick=()=>{data.event={name:$('eventName').value.trim(),date:$('eventDate').value,capacity:$('capacity').value,price:$('price').value};persist();$('saveEvent').textContent='Gemt ✓';setTimeout(()=>$('saveEvent').textContent='Gem arrangementsoplysninger',1300)};
 function resetForm(){editing=null;$('personName').value='';$('phone').value='';$('isPaid').checked=false;$('tilvalg').value='';$('formTitle').textContent='Registrer deltager';$('addPerson').textContent='Tilføj deltager';$('cancelEdit').classList.add('hidden')}
-$('addPerson').onclick=()=>{
- const name=$('personName').value.trim();if(!name){alert('Skriv venligst deltagerens navn.');$('personName').focus();return}
- const p={name,phone:$('phone').value.trim(),paid:$('isPaid').checked,tilvalg:$('tilvalg').value.trim()};
- if(editing){const i=data.people.findIndex(x=>x.id===editing);if(i>=0)data.people[i]={...data.people[i],...p}}
- else data.people.push({id:String(Date.now())+Math.random().toString(16).slice(2),...p});
- resetForm();persist();
-};
+$('addPerson').onclick=()=>{const name=$('personName').value.trim();if(!name){alert('Skriv venligst deltagerens navn.');$('personName').focus();return}const p={name,phone:$('phone').value.trim(),paid:$('isPaid').checked,tilvalg:$('tilvalg').value.trim()};if(editing){const i=data.people.findIndex(x=>x.id===editing);if(i>=0)data.people[i]={...data.people[i],...p}}else data.people.push({id:String(Date.now())+Math.random().toString(16).slice(2),...p});resetForm();persist()};
 $('cancelEdit').onclick=resetForm;
-$('people').onclick=e=>{
- const arrival=e.target.closest('[data-arrived]');
- if(arrival){const p=data.people.find(x=>x.id===arrival.dataset.arrived);if(p){p.arrived=!p.arrived;persist()}return}
- const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
- if(edit){const p=data.people.find(x=>x.id===edit.dataset.edit);if(!p)return;editing=p.id;$('personName').value=p.name;$('phone').value=p.phone||'';$('isPaid').checked=!!p.paid;$('tilvalg').value=p.tilvalg||'';$('formTitle').textContent='Ret deltager';$('addPerson').textContent='Gem ændringer';$('cancelEdit').classList.remove('hidden');$('personName').focus()}
- if(del){const p=data.people.find(x=>x.id===del.dataset.delete);if(p&&confirm(`Vil du slette ${p.name} fra deltagerlisten?`)){data.people=data.people.filter(x=>x.id!==p.id);persist();if(editing===p.id)resetForm()}}
-};
+$('people').onclick=e=>{const arrival=e.target.closest('[data-arrived]');if(arrival){const p=data.people.find(x=>x.id===arrival.dataset.arrived);if(p){p.arrived=!p.arrived;persist()}return}const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){const p=data.people.find(x=>x.id===edit.dataset.edit);if(!p)return;editing=p.id;$('personName').value=p.name;$('phone').value=p.phone||'';$('isPaid').checked=!!p.paid;$('tilvalg').value=p.tilvalg||'';$('formTitle').textContent='Ret deltager';$('addPerson').textContent='Gem ændringer';$('cancelEdit').classList.remove('hidden');$('personName').focus()}if(del){const p=data.people.find(x=>x.id===del.dataset.delete);if(p&&confirm(`Vil du slette ${p.name} fra deltagerlisten?`)){data.people=data.people.filter(x=>x.id!==p.id);persist();if(editing===p.id)resetForm()}}};
 function csv(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
-$('export').onclick=()=>{
- const rows=[['Nr.','Navn','Telefonnummer','Betalt','Tilvalg','Fremmøde'],...data.people.map((p,i)=>[i+1,p.name,p.phone,p.paid?'Ja':'Nej',p.tilvalg||'',p.arrived?'Mødt':'Ikke mødt'])];
- const meta=[['Arrangement',data.event.name],['Dato',data.event.date],['Pris pr. deltager (kr.)',data.event.price],['Maks. deltagere',data.event.capacity],[],...rows];
- const content='\ufeff'+meta.map(r=>r.map(csv).join(';')).join('\r\n');
- const blob=new Blob([content],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- const base=(data.event.name||'deltagerliste').replace(/[^\p{L}\p{N}-]+/gu,'_');
- a.href=url;a.download=base+'_deltagerliste.csv';a.click();URL.revokeObjectURL(url);
-};
-function makeShareText(){
- const date=data.event.date ? new Date(data.event.date+'T00:00:00').toLocaleDateString('da-DK') : 'Ikke angivet';
- const lines=[
-  'MIN DELTAGERLISTE',
-  data.event.name||'Arrangement',
-  'Dato: '+date,
-  'Pris pr. deltager: '+(data.event.price||'—')+' kr.',
-  'Antal deltagere: '+data.people.length,
-  '',
-  'DELTAGERE',
-  ...data.people.map((p,i)=>`${i+1}. ${p.name}${p.phone?' – '+p.phone:''} – ${p.paid?'Betalt':'Ikke betalt'}${p.tilvalg?' – Tilvalg: '+p.tilvalg:''} – ${p.arrived?'Mødt':'Ikke mødt'}`)
- ];
- return lines.join('\n');
-}
-$('print').onclick=async()=>{
- const content=makeShareText();
- const filename=((data.event.name||'deltagerliste').replace(/[^\p{L}\p{N}-]+/gu,'_')||'deltagerliste')+'_deltagerliste.txt';
- try{
-  const file=new File([content],filename,{type:'text/plain'});
-  if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
-   await navigator.share({title:'Deltagerliste',files:[file]});
-   return;
-  }
- }catch(err){ if(err && err.name==='AbortError') return; }
- try{
-  if(navigator.clipboard && navigator.clipboard.writeText){
-   await navigator.clipboard.writeText(content);
-   alert('Deltagerlisten er kopieret. Du kan indsætte den i Noter eller Word og udskrive derfra.');
-   return;
-  }
- }catch(e){}
- const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=filename;a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1500);
- alert('Deltagerlisten er gemt som en tekstfil. Åbn filen på iPhone for at dele eller udskrive den.');
-};
+$('export').onclick=()=>{const rows=[['Nr.','Navn','Telefonnummer','Betalt','Tilvalg','Fremmøde'],...data.people.map((p,i)=>[i+1,p.name,p.phone,p.paid?'Ja':'Nej',p.tilvalg||'',p.arrived?'Mødt':'Ikke mødt'])];const meta=[['Arrangement',data.event.name],['Dato',data.event.date],['Pris pr. deltager (kr.)',data.event.price],['Maks. deltagere',data.event.capacity],[],...rows];const content='\ufeff'+meta.map(r=>r.map(csv).join(';')).join('\r\n');const blob=new Blob([content],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');const base=(data.event.name||'deltagerliste').replace(/[^\p{L}\p{N}-]+/gu,'_');a.href=url;a.download=base+'_deltagerliste.csv';a.click();URL.revokeObjectURL(url)};
+function makeShareText(){const date=data.event.date?new Date(data.event.date+'T00:00:00').toLocaleDateString('da-DK'):'Ikke angivet';const lines=['MIN DELTAGERLISTE',data.event.name||'Arrangement','Dato: '+date,'Pris pr. deltager: '+(data.event.price||'—')+' kr.','Antal deltagere: '+data.people.length,'Antal med tilvalg: '+data.people.filter(p=>String(p.tilvalg||'').trim()).length,'','DELTAGERE',...data.people.map((p,i)=>`${i+1}. ${p.name}${p.phone?' – '+p.phone:''} – ${p.paid?'Betalt':'Ikke betalt'}${p.tilvalg?' – Tilvalg: '+p.tilvalg:''} – ${p.arrived?'Mødt':'Ikke mødt'}`)];return lines.join('\n')}
+$('print').onclick=async()=>{const content=makeShareText(),filename=((data.event.name||'deltagerliste').replace(/[^\p{L}\p{N}-]+/gu,'_')||'deltagerliste')+'_deltagerliste.txt';try{const file=new File([content],filename,{type:'text/plain'});if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({title:'Deltagerliste',files:[file]});return}}catch(err){if(err&&err.name==='AbortError')return}try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(content);alert('Deltagerlisten er kopieret. Du kan indsætte den i Noter eller Word og udskrive derfra.');return}}catch(e){}const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);alert('Deltagerlisten er gemt som en tekstfil. Åbn filen på iPhone for at dele eller udskrive den.')};
 loadEvent();render();renderArchive();
 </script>
-</body></html>
+</body>
+</html>
