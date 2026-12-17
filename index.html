@@ -84,6 +84,7 @@ button{border:0;border-radius:11px;padding:12px 14px;font:600 15px inherit;curso
 <div class="stat"><strong id="paidCount">0</strong><span>Betalt</span></div>
 <div class="stat"><strong id="unpaidCount">0</strong><span>Mangler betaling</span></div>
 <div class="stat"><strong id="arrivedCount">0</strong><span>Mødt</span></div>
+<div class="stat"><strong id="tilvalgCount">0</strong><span>Tilvalg</span></div>
 </div>
 <div class="progress"><div id="bar"></div></div>
 <p class="note" id="capacityText">Ingen deltagergrænse angivet.</p>
@@ -155,8 +156,8 @@ function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function loadEvent(){ $('eventName').value=data.event.name||'';$('eventDate').value=data.event.date||'';$('capacity').value=data.event.capacity||'';$('price').value=data.event.price||''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
- const n=data.people.length, paid=data.people.filter(p=>p.paid).length, arrived=data.people.filter(p=>p.arrived).length, cap=Number(data.event.capacity)||0;
- $('count').textContent=n;$('paidCount').textContent=paid;$('unpaidCount').textContent=n-paid;$('arrivedCount').textContent=arrived;
+ const n=data.people.length, paid=data.people.filter(p=>p.paid).length, arrived=data.people.filter(p=>p.arrived).length, tilvalg=data.people.filter(p=>String(p.tilvalg||'').trim()).length, cap=Number(data.event.capacity)||0;
+ $('count').textContent=n;$('paidCount').textContent=paid;$('unpaidCount').textContent=n-paid;$('arrivedCount').textContent=arrived;$('tilvalgCount').textContent=tilvalg;
  $('bar').style.width=cap?Math.min(100,n/cap*100)+'%':'0%';
  $('capacityText').textContent=cap?`${n} af ${cap} pladser er optaget${n>cap?' – deltagergrænsen er overskredet.':''}.`:'Ingen deltagergrænse angivet.';
  $('listCount').textContent=n+' personer';
